@@ -141,7 +141,8 @@ export default class HoloDockExtension extends Extension {
         const {dash} = Main.overview;
         const primary = this._docks.find(d => d.monitor === Main.layoutManager.primaryMonitor);
         // Not dash.hide(): the shell keeps laying the dash out and logs errors when it is unmapped.
-        dash.opacity = 0;
+        // Not dash.opacity either: it goes back to 255 after a window is dragged in the overview.
+        dash.set_clip(0, 0, 0, 0);
         Shell.util_set_hidden_from_pick(dash, true);
         dash.height = primary?.reservedHeight ?? 0;
         this._dashReplaced = true;
@@ -152,7 +153,7 @@ export default class HoloDockExtension extends Extension {
             return;
         const {dash} = Main.overview;
         dash.height = -1;
-        dash.opacity = 255;
+        dash.remove_clip();
         Shell.util_set_hidden_from_pick(dash, false);
         this._dashReplaced = false;
     }
