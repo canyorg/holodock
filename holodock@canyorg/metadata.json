@@ -1,0 +1,9 @@
+{
+  "uuid": "holodock@canyorg",
+  "name": "HoloDock",
+  "description": "Futuristic, transparent, always-on-top HUD dock with neon themes and per-monitor control.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.holodock",
+  "url": "https://github.com/canyorg/holodock",
+  "version-name": "1.1"
+}

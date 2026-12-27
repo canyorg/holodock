@@ -1,0 +1,16 @@
+/* Colours are applied from code so that themes can change live. */
+.holodock-tip {
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 3px;
+}
+.holodock-item, .holodock-panel {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.holodock" path="/org/gnome/shell/extensions/holodock/">
+    <key name="theme" type="s">
+      <choices><choice value="matrix"/><choice value="ice"/><choice value="custom"/></choices>
+      <default>'matrix'</default>
+    </key>
+    <key name="custom-color" type="s"><default>'#b06cff'</default></key>
+    <key name="opacity" type="i"><range min="0" max="100"/><default>55</default></key>
+    <key name="icon-size" type="i"><range min="24" max="80"/><default>44</default></key>
+    <key name="zoom" type="i"><range min="100" max="200"/><default>150</default></key>
+    <key name="icon-style" type="s">
+      <choices><choice value="smart"/><choice value="color"/><choice value="hologram"/></choices>
+      <default>'smart'</default>
+    </key>
+    <key name="bottom-margin" type="i"><range min="0" max="60"/><default>8</default></key>
+    <key name="sweep" type="b"><default>true</default></key>
+    <key name="telemetry" type="b"><default>true</default></key>
+    <key name="show-trash" type="b"><default>true</default></key>
+    <key name="monitor-mode" type="s">
+      <choices><choice value="all"/><choice value="primary"/><choice value="selected"/></choices>
+      <default>'all'</default>
+    </key>
+    <key name="monitors" type="as"><default>[]</default></key>
+    <key name="reserve-space" type="b"><default>true</default></key>
+    <key name="above-fullscreen" type="b"><default>false</default></key>
+  </schema>
+</schemalist>

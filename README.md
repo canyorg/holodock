@@ -1,0 +1,66 @@
+# HoloDock
+
+**English** | [Türkçe](README.tr.md)
+
+A see-through neon dock for GNOME. It stays on top and shows up on the screens you choose.
+
+![HoloDock in green and ice blue, icons growing under the pointer](docs/demo.gif)
+
+## At a glance
+
+- Transparent glass panel in hacker green, ice blue or any colour you pick
+- Closed apps are holograms in the theme colour, open apps keep their own colours
+- Icons grow and light up as the pointer passes
+- On all screens, the primary one, or exactly the ones you tick
+- Always above your windows, without covering them
+- Small CPU and RAM gauge at the left end
+- Uses your existing GNOME favourites
+- English, Turkish, German and Russian, following your system language
+
+## Install
+
+Needs GNOME 49, 50 or 51 (Fedora 43, 44 or 45) on Wayland. No sudo.
+
+```bash
+git clone https://github.com/canyorg/holodock.git
+bash holodock/install.sh
+```
+
+Then **log out and back in**. The installer turns off Dash to Dock, Dash to Panel and similar docks so you don't end up with two.
+
+**Update:** run `git pull` in the folder, then `bash install.sh`, then log out and back in.
+
+**Remove:** `bash uninstall.sh`. This also turns your previous dock back on.
+
+## How to use it
+
+| Do this | To |
+| --- | --- |
+| Click | Open the app, switch to it, or minimise it |
+| Click again with several windows open | Go to the next window |
+| Middle click or Ctrl + click | Open a new window |
+| Scroll on an icon | Step through its windows |
+| Right-click an icon | Pin, unpin, quit |
+| Drag an icon | Change the order, or pin a running app |
+| Right-click an empty part of the dock | Choose screens, colour and settings |
+
+If none of the screens you picked is connected, the dock moves to the primary one, so it never disappears.
+
+## Settings
+
+Right-click an empty part of the dock and choose **HoloDock settings…**
+
+- **Appearance:** colour, glass darkness, icon size, magnification, icon style, light sweep, CPU / RAM gauge, trash
+- **Screens:** where the dock appears, whether windows may go under it, whether it stays visible in fullscreen, gap at the bottom
+
+![Both themes](docs/themes.png)
+
+## Good to know
+
+- The dock sits at the bottom edge only.
+- There is no auto-hide. It hides for fullscreen windows unless you tell it not to.
+- It was tested in GNOME 49, 50 and 51 with virtual screens. If something looks off on your hardware, please open an issue with the output of `journalctl --user -b | grep -i holodock`.
+
+## License
+
+[MIT](LICENSE)
