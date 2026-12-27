@@ -1,14 +1,14 @@
 # HoloDock
 
-**English** | [Türkçe](README.tr.md)
+**English** | [Türkçe](README.tr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
 
 A see-through neon dock for GNOME. It stays on top and shows up on the screens you choose.
 
-![HoloDock in green and ice blue, icons growing under the pointer](docs/demo.gif)
+![HoloDock in green, ice blue and graphite, icons growing under the pointer](docs/demo.gif)
 
 ## At a glance
 
-- Transparent glass panel in hacker green, ice blue or any colour you pick
+- Transparent glass panel in hacker green, ice blue, graphite or any colour you pick
 - Closed apps are holograms in the theme colour, open apps keep their own colours
 - Icons grow and light up as the pointer passes
 - On all screens, the primary one, or exactly the ones you tick
@@ -21,16 +21,32 @@ A see-through neon dock for GNOME. It stays on top and shows up on the screens y
 
 Needs GNOME 49, 50 or 51 (Fedora 43, 44 or 45) on Wayland. No sudo.
 
+**1.** Download and install:
+
 ```bash
 git clone https://github.com/canyorg/holodock.git
 bash holodock/install.sh
 ```
 
-Then **log out and back in**. The installer turns off Dash to Dock, Dash to Panel and similar docks so you don't end up with two.
+**2.** **Log out and back in.** The dock is there.
 
-**Update:** run `git pull` in the folder, then `bash install.sh`, then log out and back in.
+The installer turns off Dash to Dock, Dash to Panel and similar docks so you don't end up with two.
 
-**Remove:** `bash uninstall.sh`. This also turns your previous dock back on.
+**Update:** go back to the folder you downloaded and run
+
+```bash
+cd holodock
+git pull
+bash install.sh
+```
+
+Then log out and back in.
+
+**Remove:** this also turns your previous dock back on.
+
+```bash
+bash uninstall.sh
+```
 
 ## How to use it
 
@@ -46,6 +62,12 @@ Then **log out and back in**. The installer turns off Dash to Dock, Dash to Pane
 
 If none of the screens you picked is connected, the dock moves to the primary one, so it never disappears.
 
+## Change the colour
+
+Right-click an empty part of the dock and choose **Hacker green**, **Ice blue** or **Graphite**. **Pick a colour…** opens a palette where you can take any colour. The change is instant.
+
+![The three themes](docs/themes.png)
+
 ## Settings
 
 Right-click an empty part of the dock and choose **HoloDock settings…**
@@ -53,13 +75,12 @@ Right-click an empty part of the dock and choose **HoloDock settings…**
 - **Appearance:** colour, glass darkness, icon size, magnification, icon style, light sweep, CPU / RAM gauge, trash
 - **Screens:** where the dock appears, whether windows may go under it, whether it stays visible in fullscreen, gap at the bottom
 
-![Both themes](docs/themes.png)
-
 ## Good to know
 
 - The dock sits at the bottom edge only.
 - There is no auto-hide. It hides for fullscreen windows unless you tell it not to.
-- It was tested in GNOME 49, 50 and 51 with virtual screens. If something looks off on your hardware, please open an issue with the output of `journalctl --user -b | grep -i holodock`.
+- The panel is transparent, so the wallpaper tints it a little. Raise **Glass darkness** for a purer colour.
+- If something looks off, please open an issue with the output of `journalctl --user -b | grep -i holodock`.
 
 ## License
 

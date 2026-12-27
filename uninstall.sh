@@ -17,5 +17,7 @@ PY
 gnome-extensions uninstall "$uuid" 2>/dev/null || true
 case "${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in
   tr*) echo "HoloDock kaldırıldı, eski dock geri açıldı." ;;
+  de*) echo "HoloDock ist entfernt, dein altes Dock ist wieder an." ;;
+  ru*) echo "HoloDock удалён, прежний док снова включён." ;;
   *) echo "HoloDock is removed and your previous dock is back on." ;;
 esac

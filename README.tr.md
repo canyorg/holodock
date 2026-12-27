@@ -1,14 +1,14 @@
 # HoloDock
 
-[English](README.md) | **Türkçe**
+[English](README.md) | **Türkçe** | [Deutsch](README.de.md) | [Русский](README.ru.md)
 
 GNOME için şeffaf, neon bir dock. Hep üstte durur ve senin seçtiğin ekranlarda görünür.
 
-![HoloDock yeşil ve buz mavisi, ikonlar farenin altında büyüyor](docs/demo.gif)
+![HoloDock yeşil, buz mavisi ve siyah-gri, ikonlar farenin altında büyüyor](docs/demo.gif)
 
 ## Kısaca
 
-- Hacker yeşili, buz mavisi ya da seçtiğin herhangi bir renkte şeffaf cam panel
+- Hacker yeşili, buz mavisi, siyah-gri ya da seçtiğin herhangi bir renkte şeffaf cam panel
 - Kapalı uygulamalar tema renginde hologram, açık olanlar kendi renginde
 - Fare geçtikçe ikonlar büyür ve renklenir
 - Tüm ekranlarda, sadece ana ekranda ya da tek tek seçtiğin ekranlarda
@@ -21,16 +21,32 @@ GNOME için şeffaf, neon bir dock. Hep üstte durur ve senin seçtiğin ekranla
 
 Wayland üzerinde GNOME 49, 50 veya 51 gerekir (Fedora 43, 44 veya 45). sudo gerekmez.
 
+**1.** İndir ve kur:
+
 ```bash
 git clone https://github.com/canyorg/holodock.git
 bash holodock/install.sh
 ```
 
-Sonra **oturumu kapatıp aç**. İki dock üst üste binmesin diye kurulum Dash to Dock, Dash to Panel ve benzerlerini kapatır.
+**2.** **Oturumu kapatıp aç.** Dock gelmiş olacak.
 
-**Güncelleme:** klasörde `git pull`, sonra `bash install.sh`, sonra oturumu kapatıp aç.
+İki dock üst üste binmesin diye kurulum Dash to Dock, Dash to Panel ve benzerlerini kapatır.
 
-**Kaldırma:** `bash uninstall.sh`. Eski dock'unu da geri açar.
+**Güncelleme:** indirdiğin klasöre girip çalıştır
+
+```bash
+cd holodock
+git pull
+bash install.sh
+```
+
+Sonra oturumu kapatıp aç.
+
+**Kaldırma:** eski dock'unu da geri açar.
+
+```bash
+bash uninstall.sh
+```
 
 ## Kullanım
 
@@ -46,11 +62,25 @@ Sonra **oturumu kapatıp aç**. İki dock üst üste binmesin diye kurulum Dash 
 
 Seçtiğin ekranlardan hiçbiri takılı değilse dock ana ekrana geçer, kaybolmaz.
 
+## Rengi değiştirme
+
+Dock'un boş bir yerine sağ tıkla ve **Hacker yeşili**, **Buz mavisi** ya da **Siyah-gri**'yi seç. **Renk seç…** bir palet açar, oradan istediğin rengi alabilirsin. Değişiklik anında görünür.
+
+![Üç tema](docs/themes.png)
+
+## Ayarlar
+
+Dock'un boş bir yerine sağ tıkla, **HoloDock ayarları…**'nı seç.
+
+- **Görünüm:** renk, cam koyuluğu, ikon boyutu, büyüme, ikon stili, ışık geçişi, CPU / RAM göstergesi, çöp kutusu
+- **Ekranlar:** dock'un nerede çıkacağı, pencerelerin altına girip girmeyeceği, tam ekranda görünüp görünmeyeceği, alttan boşluk
+
 ## Bilmen gerekenler
 
 - Dock sadece alt kenarda durur.
 - Otomatik gizlenme yok. Tam ekran pencerelerde gizlenir, istersen bunu ayarlardan kapatabilirsin.
-- GNOME 49, 50 ve 51'de sanal ekranlarla test edildi. Senin bilgisayarında bir sorun görürsen `journalctl --user -b | grep -i holodock` çıktısıyla bir issue aç.
+- Panel şeffaf olduğu için duvar kâğıdı rengini biraz etkiler. Daha net bir renk için **Cam koyuluğu**'nu artır.
+- Bir sorun görürsen `journalctl --user -b | grep -i holodock` çıktısıyla bir issue aç.
 
 ## Lisans
 

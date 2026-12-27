@@ -2,6 +2,7 @@
 const PALETTES = {
     matrix: {accent: [46, 255, 113], bright: [200, 255, 214], glass: [2, 16, 9]},
     ice: {accent: [96, 210, 255], bright: [226, 247, 255], glass: [5, 15, 26]},
+    graphite: {accent: [158, 165, 176], bright: [240, 242, 245], glass: [11, 12, 14]},
 };
 
 export function parseHex(hex) {

@@ -47,10 +47,20 @@ const STRINGS = {
         "Eisblau",
         "Ледяной синий",
     ],
-    "Custom colour": [
-        "Özel renk",
-        "Eigene Farbe",
-        "Свой цвет",
+    "Graphite": [
+        "Siyah-gri",
+        "Graphit",
+        "Графит",
+    ],
+    "Pick a colour…": [
+        "Renk seç…",
+        "Farbe wählen…",
+        "Выбрать цвет…",
+    ],
+    "Any colour you like": [
+        "İstediğin herhangi bir renk",
+        "Jede beliebige Farbe",
+        "Любой цвет на ваш вкус",
     ],
     "HoloDock settings…": [
         "HoloDock ayarları…",
@@ -81,16 +91,6 @@ const STRINGS = {
         "Görünüm",
         "Aussehen",
         "Внешний вид",
-    ],
-    "Theme": [
-        "Tema",
-        "Thema",
-        "Тема",
-    ],
-    "Picking a colour switches the theme to it": [
-        "Renk seçince tema \"Özel renk\" olur",
-        "Die Auswahl schaltet das Thema um",
-        "Выбор цвета переключает тему",
     ],
     "Glass darkness (%)": [
         "Cam koyuluğu (%)",

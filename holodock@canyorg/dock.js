@@ -672,7 +672,12 @@ export class Dock {
             const theme = s.get_string('theme');
             radio(t('Hacker green'), theme === 'matrix', () => s.set_string('theme', 'matrix'));
             radio(t('Ice blue'), theme === 'ice', () => s.set_string('theme', 'ice'));
-            radio(t('Custom colour'), theme === 'custom', () => s.set_string('theme', 'custom'));
+            radio(t('Graphite'), theme === 'graphite', () => s.set_string('theme', 'graphite'));
+            radio(t('Pick a colour…'), theme === 'custom', () => {
+                // The settings window sees the flag and opens the colour dialog.
+                s.set_boolean('pick-color', true);
+                this._openPrefs();
+            });
 
             menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             menu.addAction(t('HoloDock settings…'), () => this._openPrefs());

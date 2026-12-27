@@ -13,35 +13,16 @@ export default class HoloDockPrefs extends ExtensionPreferences {
         window.set_default_size(640, 760);
         // Keep the settings object alive as long as the window.
         window._settings = settings;
-        window.add(this._lookPage(settings));
+        window.add(this._lookPage(settings, window));
         window.add(this._screenPage(settings, window));
     }
 
-    _lookPage(settings) {
+    _lookPage(settings, window) {
         const page = new Adw.PreferencesPage({title: t('Appearance'), icon_name: 'applications-graphics-symbolic'});
 
         const color = new Adw.PreferencesGroup({title: t('Colour')});
         page.add(color);
-        color.add(combo(settings, 'theme', t('Theme'), [
-            ['matrix', t('Hacker green')], ['ice', t('Ice blue')], ['custom', t('Custom colour')],
-        ]));
-        const custom = new Adw.ActionRow({title: t('Custom colour'), subtitle: t('Picking a colour switches the theme to it')});
-        const button = new Gtk.ColorDialogButton({
-            dialog: new Gtk.ColorDialog({with_alpha: false}),
-            valign: Gtk.Align.CENTER,
-        });
-        const rgba = new Gdk.RGBA();
-        rgba.parse(settings.get_string('custom-color'));
-        button.set_rgba(rgba);
-        button.connect('notify::rgba', () => {
-            const c = button.get_rgba();
-            const hex = [c.red, c.green, c.blue]
-                .map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
-            settings.set_string('custom-color', `#${hex}`);
-            settings.set_string('theme', 'custom');
-        });
-        custom.add_suffix(button);
-        color.add(custom);
+        this._addThemes(color, settings, window);
         color.add(spin(settings, 'opacity', t('Glass darkness (%)'), t('0 is fully transparent'), 0, 100, 5));
 
         const icons = new Adw.PreferencesGroup({title: t('Icons')});
@@ -58,6 +39,83 @@ export default class HoloDockPrefs extends ExtensionPreferences {
         extras.add(toggle(settings, 'telemetry', t('CPU / RAM gauge'), t('At the left end of the dock')));
         extras.add(toggle(settings, 'show-trash', t('Trash'), null));
         return page;
+    }
+
+    _addThemes(group, settings, window) {
+        const checks = new Map();
+        let first = null;
+        const addRow = (name, title, subtitle, onActivate) => {
+            const check = new Gtk.CheckButton({valign: Gtk.Align.CENTER, can_target: false, can_focus: false});
+            if (first)
+                check.set_group(first);
+            first ??= check;
+            checks.set(name, check);
+            const row = new Adw.ActionRow({title, subtitle, activatable: true});
+            row.add_prefix(check);
+            row.connect('activated', onActivate);
+            group.add(row);
+            return row;
+        };
+        for (const [name, title] of [
+            ['matrix', t('Hacker green')], ['ice', t('Ice blue')], ['graphite', t('Graphite')],
+        ])
+            addRow(name, title, '', () => settings.set_string('theme', name));
+
+        const swatch = new Gtk.ColorDialogButton({
+            dialog: new Gtk.ColorDialog({with_alpha: false}),
+            valign: Gtk.Align.CENTER,
+            can_target: false,
+            can_focus: false,
+        });
+        const current = () => {
+            const rgba = new Gdk.RGBA();
+            rgba.parse(settings.get_string('custom-color'));
+            return rgba;
+        };
+        let picking = false;
+        const pick = () => {
+            if (picking)
+                return;
+            picking = true;
+            const dialog = new Gtk.ColorDialog({with_alpha: false, title: t('Pick a colour…')});
+            dialog.choose_rgba(window, current(), null, (_d, res) => {
+                picking = false;
+                let c;
+                try {
+                    c = dialog.choose_rgba_finish(res);
+                } catch {
+                    return; // cancelled: keep the current theme
+                }
+                const hex = [c.red, c.green, c.blue]
+                    .map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+                settings.set_string('custom-color', `#${hex}`);
+                settings.set_string('theme', 'custom');
+            });
+        };
+        addRow('custom', t('Pick a colour…'), t('Any colour you like'), pick).add_suffix(swatch);
+
+        const sync = () => {
+            checks.get(settings.get_string('theme'))?.set_active(true);
+            swatch.set_rgba(current());
+        };
+        sync();
+        // The dock menu asks for the dialog through this flag.
+        const pickIfAsked = () => {
+            if (!settings.get_boolean('pick-color'))
+                return;
+            settings.set_boolean('pick-color', false);
+            pick();
+        };
+        const ids = [
+            settings.connect('changed::theme', sync),
+            settings.connect('changed::custom-color', sync),
+            settings.connect('changed::pick-color', pickIfAsked),
+        ];
+        window.connect('map', pickIfAsked);
+        window.connect('close-request', () => {
+            ids.forEach(id => settings.disconnect(id));
+            return false;
+        });
     }
 
     _screenPage(settings, window) {

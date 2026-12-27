@@ -24,7 +24,10 @@ export default class HoloDockExtension extends Extension {
         this._sweepId = 0;
         this._trashFull = false;
 
-        this._settings.connectObject('changed', () => this._queueRebuild(), this);
+        this._settings.connectObject('changed', (_s, key) => {
+            if (key !== 'pick-color')
+                this._queueRebuild();
+        }, this);
         Main.layoutManager.connectObject('monitors-changed', () => this._queueRebuild(), this);
         St.ThemeContext.get_for_stage(global.stage).connectObject(
             'notify::scale-factor', () => this._queueRebuild(), this);

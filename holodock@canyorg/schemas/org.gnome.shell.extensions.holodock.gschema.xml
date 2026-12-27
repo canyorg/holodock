@@ -2,10 +2,14 @@
 <schemalist>
   <schema id="org.gnome.shell.extensions.holodock" path="/org/gnome/shell/extensions/holodock/">
     <key name="theme" type="s">
-      <choices><choice value="matrix"/><choice value="ice"/><choice value="custom"/></choices>
+      <choices><choice value="matrix"/><choice value="ice"/><choice value="graphite"/><choice value="custom"/></choices>
       <default>'matrix'</default>
     </key>
     <key name="custom-color" type="s"><default>'#b06cff'</default></key>
+    <key name="pick-color" type="b">
+      <summary>Set by the dock menu to open the colour dialog in the settings window</summary>
+      <default>false</default>
+    </key>
     <key name="opacity" type="i"><range min="0" max="100"/><default>55</default></key>
     <key name="icon-size" type="i"><range min="24" max="80"/><default>44</default></key>
     <key name="zoom" type="i"><range min="100" max="200"/><default>150</default></key>
