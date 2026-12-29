@@ -6,11 +6,14 @@ Ein durchsichtiges Neon-Dock für GNOME. Es bleibt immer oben und erscheint auf 
 
 ![HoloDock in Grün, Eisblau und Graphit, die Symbole wachsen unter dem Mauszeiger](docs/demo.gif)
 
+![Ein Stromstoß läuft über das Dock](docs/current.gif)
+
 ## Auf einen Blick
 
 - Transparentes Glas in Hacker-Grün, Eisblau, Graphit oder jeder Farbe, die du wählst
 - Geschlossene Apps sind Hologramme in der Farbe des Themas, offene behalten ihre eigenen Farben
 - Symbole wachsen und leuchten auf, wenn der Mauszeiger vorbeikommt
+- Alle paar Sekunden läuft etwas über die Oberkante: erst ein ruhiges Licht, dann ein Stromstoß
 - Auf allen Bildschirmen, nur auf dem Hauptbildschirm oder genau auf den ausgewählten
 - Immer über den Fenstern, ohne sie zu verdecken
 - Kleine CPU- und RAM-Anzeige am linken Ende
@@ -72,7 +75,7 @@ Klicke mit der rechten Maustaste auf eine freie Stelle im Dock und wähle **Hack
 
 Rechtsklick auf eine freie Stelle im Dock, dann **HoloDock-Einstellungen…**
 
-- **Aussehen:** Farbe, Glas-Tönung, Symbolgröße, Vergrößerung, Symbolstil, Lichtstreifen, CPU-/RAM-Anzeige, Papierkorb
+- **Aussehen:** Farbe, Glas-Tönung, Symbolgröße, Vergrößerung, Symbolstil, Licht und Strom, CPU-/RAM-Anzeige, Papierkorb
 - **Bildschirme:** wo das Dock erscheint, ob Fenster darunter liegen dürfen, ob es im Vollbild sichtbar bleibt, Abstand unten
 
 ## Gut zu wissen

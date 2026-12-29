@@ -10,6 +10,7 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {Arc} from './arc.js';
 import {AppItem, ActionItem} from './items.js';
 import {listMonitors} from './monitors.js';
 import {t} from './i18n.js';
@@ -92,6 +93,8 @@ export class Dock {
         this._sweep.add_child(half(css(bright, 0), css(bright, 1)));
         this._sweep.add_child(half(css(bright, 1), css(bright, 0)));
         this.actor.add_child(this._sweep);
+        this._arc = new Arc(this._palette, this._scale);
+        this.actor.add_child(this._arc.actor);
 
         if (this._hasTelemetry) {
             this._gauge = new St.DrawingArea({reactive: false});
@@ -599,6 +602,17 @@ export class Dock {
         });
     }
 
+    /** The other effect: an electric current along the same edge. */
+    electrify() {
+        if (!animated() || !this.actor.mapped)
+            return;
+        const S = this._scale;
+        const from = this._panel.x + CUT * S;
+        const to = this._panel.x + this._panel.width - CUT * S - this._arc.actor.width;
+        if (to > from)
+            this._arc.run(from, to, this._top + S);
+    }
+
     attention(id) {
         this._items.get(id)?.hop(3);
     }
@@ -774,6 +788,7 @@ export class Dock {
     destroy() {
         this._destroyed = true;
         this._timeline.stop();
+        this._arc.destroy();
         if (this._dragMonitor)
             DND.removeDragMonitor(this._dragMonitor);
         this._dragMonitor = null;

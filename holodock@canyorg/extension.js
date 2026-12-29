@@ -22,6 +22,7 @@ export default class HoloDockExtension extends Extension {
         this._rebuildId = 0;
         this._refreshId = 0;
         this._sweepId = 0;
+        this._electric = false;
         this._trashFull = false;
 
         this._settings.connectObject('changed', (_s, key) => {
@@ -125,7 +126,9 @@ export default class HoloDockExtension extends Extension {
         this._sweepId = 0;
         if (this._settings.get_boolean('sweep')) {
             this._sweepId = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, SWEEP_INTERVAL, () => {
-                this._docks.forEach(d => d.sweep());
+                // Take turns: a calm light, then an electric current.
+                this._electric = !this._electric;
+                this._docks.forEach(d => this._electric ? d.electrify() : d.sweep());
                 return GLib.SOURCE_CONTINUE;
             });
         }

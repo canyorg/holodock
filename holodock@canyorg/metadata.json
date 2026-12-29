@@ -5,5 +5,5 @@
   "shell-version": ["49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.holodock",
   "url": "https://github.com/canyorg/holodock",
-  "version-name": "1.2.1"
+  "version-name": "1.3"
 }
