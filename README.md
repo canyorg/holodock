@@ -75,7 +75,7 @@ Right-click an empty part of the dock and choose **Hacker green**, **Ice blue** 
 
 Right-click an empty part of the dock and choose **HoloDock settings…**
 
-- **Appearance:** colour, glass darkness, icon size, magnification, icon style, light and lightning, CPU / RAM gauge, trash
+- **Appearance:** colour, glass darkness, icon size, magnification, icon style, light and current, CPU / RAM gauge, trash
 - **Screens:** where the dock appears, whether windows may go under it, whether it stays visible in fullscreen, gap at the bottom
 
 ## Good to know

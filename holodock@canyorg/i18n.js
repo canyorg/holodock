@@ -157,7 +157,7 @@ const STRINGS = {
         "Details",
         "Детали",
     ],
-    "Light and lightning": [
+    "Light and current": [
         "Işık ve elektrik",
         "Licht und Strom",
         "Свет и ток",
