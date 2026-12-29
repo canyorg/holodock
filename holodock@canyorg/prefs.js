@@ -35,7 +35,7 @@ export default class HoloDockPrefs extends ExtensionPreferences {
 
         const extras = new Adw.PreferencesGroup({title: t('Details')});
         page.add(extras);
-        extras.add(toggle(settings, 'sweep', t('Light and current'), t('A light and an electric current take turns along the top edge')));
+        extras.add(toggle(settings, 'sweep', t('Light sweep'), t('A light that runs along the top edge now and then')));
         extras.add(toggle(settings, 'telemetry', t('CPU / RAM gauge'), t('At the left end of the dock')));
         extras.add(toggle(settings, 'show-trash', t('Trash'), null));
         return page;

@@ -6,14 +6,11 @@ GNOME için şeffaf, neon bir dock. Hep üstte durur ve senin seçtiğin ekranla
 
 ![HoloDock yeşil, buz mavisi ve siyah-gri, ikonlar farenin altında büyüyor](docs/demo.gif)
 
-![Dock'un üstünden geçen elektrik akımı](docs/current.gif)
-
 ## Kısaca
 
 - Hacker yeşili, buz mavisi, siyah-gri ya da seçtiğin herhangi bir renkte şeffaf cam panel
 - Kapalı uygulamalar tema renginde hologram, açık olanlar kendi renginde
 - Fare geçtikçe ikonlar büyür ve renklenir
-- Üst kenardan birkaç saniyede bir sırayla bir ışık, bir elektrik akımı geçer
 - Tüm ekranlarda, sadece ana ekranda ya da tek tek seçtiğin ekranlarda
 - Pencerelerin hep üstünde, ama onları kapatmadan
 - Sol uçta küçük CPU ve RAM göstergesi
@@ -75,7 +72,7 @@ Dock'un boş bir yerine sağ tıkla ve **Hacker yeşili**, **Buz mavisi** ya da 
 
 Dock'un boş bir yerine sağ tıkla, **HoloDock ayarları…**'nı seç.
 
-- **Görünüm:** renk, cam koyuluğu, ikon boyutu, büyüme, ikon stili, ışık ve elektrik, CPU / RAM göstergesi, çöp kutusu
+- **Görünüm:** renk, cam koyuluğu, ikon boyutu, büyüme, ikon stili, ışık geçişi, CPU / RAM göstergesi, çöp kutusu
 - **Ekranlar:** dock'un nerede çıkacağı, pencerelerin altına girip girmeyeceği, tam ekranda görünüp görünmeyeceği, alttan boşluk
 
 ## Bilmen gerekenler

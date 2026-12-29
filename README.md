@@ -6,14 +6,11 @@ A see-through neon dock for GNOME. It stays on top and shows up on the screens y
 
 ![HoloDock in green, ice blue and graphite, icons growing under the pointer](docs/demo.gif)
 
-![An electric current running along the dock](docs/current.gif)
-
 ## At a glance
 
 - Transparent glass panel in hacker green, ice blue, graphite or any colour you pick
 - Closed apps are holograms in the theme colour, open apps keep their own colours
 - Icons grow and light up as the pointer passes
-- Every few seconds something runs along the top edge: first a calm light, then an electric current
 - On all screens, the primary one, or exactly the ones you tick
 - Always above your windows, without covering them
 - Small CPU and RAM gauge at the left end
@@ -75,7 +72,7 @@ Right-click an empty part of the dock and choose **Hacker green**, **Ice blue** 
 
 Right-click an empty part of the dock and choose **HoloDock settings…**
 
-- **Appearance:** colour, glass darkness, icon size, magnification, icon style, light and current, CPU / RAM gauge, trash
+- **Appearance:** colour, glass darkness, icon size, magnification, icon style, light sweep, CPU / RAM gauge, trash
 - **Screens:** where the dock appears, whether windows may go under it, whether it stays visible in fullscreen, gap at the bottom
 
 ## Good to know

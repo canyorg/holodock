@@ -157,15 +157,15 @@ const STRINGS = {
         "Details",
         "Детали",
     ],
-    "Light and current": [
-        "Işık ve elektrik",
-        "Licht und Strom",
-        "Свет и ток",
+    "Light sweep": [
+        "Işık geçişi",
+        "Lichtstreifen",
+        "Бегущий свет",
     ],
-    "A light and an electric current take turns along the top edge": [
-        "Üst kenardan sırayla bir ışık, bir elektrik akımı geçer",
-        "Ein Licht und ein Stromstoß laufen abwechselnd über die Oberkante",
-        "По верхнему краю по очереди пробегают свет и электрический ток",
+    "A light that runs along the top edge now and then": [
+        "Üst kenarda ara ara akan ışık",
+        "Läuft ab und zu über die Oberkante",
+        "Иногда пробегает по верхнему краю",
     ],
     "CPU / RAM gauge": [
         "CPU / RAM göstergesi",
